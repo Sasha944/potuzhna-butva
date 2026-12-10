@@ -607,6 +607,8 @@ export function drawProjectile(c: Ctx, kind: WeaponKind, x: number, y: number, v
     if (kind === 'flamingo') {
       // картинка дивиться вправо — повертаємо за напрямком польоту
       c.rotate(Math.atan2(vy, vx));
+      // летить вліво — дзеркалимо, щоб голова не була внизу
+      if (vx < 0) c.scale(1, -1);
       ellipse(c, -w / 2 - 6, 0, 10 + Math.random() * 6, 5, '#ffb02e', 0, false);
       c.drawImage(sp, -w / 2, -h / 2, w, h);
     } else if (kind === 'penguin') {
@@ -636,7 +638,8 @@ export function drawProjectile(c: Ctx, kind: WeaponKind, x: number, y: number, v
     case 'flamingo': {
       const a = Math.atan2(vy, vx);
       c.rotate(a);
-      c.scale(PROJ_SCALE, PROJ_SCALE);
+      // летить вліво — дзеркалимо, щоб голова не була внизу
+      c.scale(PROJ_SCALE, vx < 0 ? -PROJ_SCALE : PROJ_SCALE);
       ellipse(c, -21, 0, 8 + Math.random() * 5, 4, '#ffb02e', 0, false);
       ellipse(c, -19, 0, 4, 2, '#fff3b0', 0, false);
       line(c, -12, 3, -24, 6, '#ff7eb6', 1.5);
