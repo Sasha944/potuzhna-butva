@@ -1,0 +1,294 @@
+:root {
+  --bg: #1b1630;
+  --bg2: #2a2150;
+  --fg: #ffffff;
+  --muted: rgba(255, 255, 255, 0.65);
+  --yellow: #ffe14d;
+  --pink: #ff7eb6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed;
+  color: var(--fg);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ───── меню ───── */
+.menu {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 16px 12px;
+  text-align: center;
+}
+
+.logo {
+  margin: 0 0 8px;
+  font-size: clamp(36px, 7vw, 72px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-shadow: 0 5px 0 #c2410c, 0 10px 24px rgba(0, 0, 0, 0.5);
+  transform: rotate(-2deg);
+}
+
+.logo span {
+  color: var(--pink);
+  text-shadow: 0 5px 0 #9d174d, 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.menu h2 {
+  margin: 18px 0 4px;
+  font-size: 26px;
+}
+
+.sub {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 14px 18px;
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  color: var(--fg);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px) rotate(-1deg);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px -10px var(--accent);
+  outline: none;
+}
+
+.card strong {
+  font-size: 21px;
+  color: var(--accent);
+}
+
+.card em {
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 2.4em;
+}
+
+.card .weapon {
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.link {
+  margin-top: 18px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.help {
+  margin: 22px auto 0;
+  max-width: 760px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.difficulty {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 22px;
+  color: var(--muted);
+}
+
+.difficulty button,
+.topbtns button,
+.result button {
+  padding: 8px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.difficulty button.on {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--bg);
+}
+
+/* ───── бій ───── */
+.battle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+  padding: 8px;
+  gap: 8px;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, calc((100dvh - 16px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+.game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  touch-action: none;
+}
+
+.topbtns {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.topbtns button {
+  padding: 5px 12px;
+  background: rgba(27, 22, 48, 0.7);
+  font-size: 13px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(27, 22, 48, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 32px 26px;
+  border-radius: 24px;
+  background: var(--bg);
+  border: 3px solid var(--yellow);
+  text-align: center;
+}
+
+.result h2 {
+  margin: 4px 0;
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--yellow);
+}
+
+.result p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.result .row {
+  display: flex;
+  gap: 10px;
+}
+
+.result .primary {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--bg);
+}
+
+/* сенсорні кнопки — тільки на тач-пристроях */
+.touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .touch {
+    display: grid;
+    width: 100%;
+    max-width: 900px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .tb {
+    height: 58px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--fg);
+    font-size: 18px;
+    font-weight: 800;
+    touch-action: none;
+  }
+
+  .tb:active {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .tb.f {
+    background: #ef4444;
+    border-color: #fecaca;
+    font-size: 14px;
+  }
+
+  .tb.j {
+    font-size: 13px;
+  }
+
+  .stage {
+    width: min(100%, calc((100dvh - 90px) * 16 / 9));
+  }
+}
